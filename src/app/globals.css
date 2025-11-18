@@ -1,26 +1,103 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Leaflet map styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom popup styles */
+.property-popup {
+  padding: 8px;
+  min-width: 200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* User location marker */
+.user-location-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Leaflet popup overrides */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.leaflet-popup-content {
+  margin: 8px;
+}
+
+/* Make map markers more visible */
+.leaflet-marker-icon {
+  transition: transform 0.2s;
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.1);
+  z-index: 1000 !important;
+}
+
+/* Calendar custom styles */
+/* Selected single day */
+[data-selected-single="true"] {
+  background-color: rgb(37 99 235) !important; /* blue-600 */
+  color: white !important;
+}
+
+[data-selected-single="true"]:hover {
+  background-color: rgb(29 78 216) !important; /* blue-700 */
+}
+
+/* Range start */
+[data-range-start="true"] {
+  background-color: rgb(37 99 235) !important; /* blue-600 */
+  color: white !important;
+}
+
+/* Range end */
+[data-range-end="true"] {
+  background-color: rgb(37 99 235) !important; /* blue-600 */
+  color: white !important;
+}
+
+/* Range middle */
+[data-range-middle="true"] {
+  background-color: rgb(219 234 254) !important; /* blue-100 */
+  color: rgb(30 58 138) !important; /* blue-900 */
+}
+
+/* Disabled days */
+.rdp-day_button[disabled],
+.rdp-day_button:disabled {
+  color: rgb(209 213 219) !important; /* gray-300 */
+  opacity: 0.5 !important;
+  text-decoration: line-through !important;
+}
+
+/* Available days (default state) */
+.rdp-day_button:not([disabled]):not([data-selected-single="true"]):not([data-range-start="true"]):not([data-range-end="true"]):not([data-range-middle="true"]) {
+  background-color: transparent;
+  color: inherit;
+}
+
+.rdp-day_button:not([disabled]):not([data-selected-single="true"]):not([data-range-start="true"]):not([data-range-end="true"]):not([data-range-middle="true"]):hover {
+  background-color: rgb(243 244 246); /* gray-100 */
+}
+
+/* Property Card Hover Overlay Animation */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-slide-in-right {
+  animation: slideInFromRight 0.3s ease-out forwards;
 }
